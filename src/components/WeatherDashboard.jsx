@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback } from 'react'
-import MetricCard from './MetricCard'
 import {
   fetchAllCitiesWeatherData,
   isCritical,
@@ -78,71 +77,50 @@ const WeatherDashboard = () => {
         </div>
       </header>
 
-      <div className="cities-container">
-        {citiesData.map((cityData, cityIndex) => {
-          const metrics = [
-            {
-              title: 'Temperature',
-              value: cityData.temperature,
-              unit: '°C',
-              icon: '🌡️',
-              trend: 0,
-              isCritical: isCritical('temperature', cityData.temperature),
-              prediction: null,
-              dataKey: 'temperature',
-              chartColor: '#ef4444'
-            },
-            {
-              title: 'Humidity',
-              value: cityData.humidity,
-              unit: '%',
-              icon: '💧',
-              trend: 0,
-              isCritical: isCritical('humidity', cityData.humidity),
-              prediction: null,
-              dataKey: 'humidity',
-              chartColor: '#3b82f6'
-            },
-            {
-              title: 'Wind Speed',
-              value: cityData.windSpeed,
-              unit: ' km/h',
-              icon: '💨',
-              trend: 0,
-              isCritical: isCritical('windSpeed', cityData.windSpeed),
-              prediction: null,
-              dataKey: 'windSpeed',
-              chartColor: '#06b6d4'
-            }
-          ];
+      <div className="cities-list-wrapper">
+        <div className="cities-list-header">
+          <span>City</span>
+          <span>Condition</span>
+          <span>Temperature</span>
+          <span>Humidity</span>
+          <span>Wind Speed</span>
+        </div>
 
-          return (
-            <div key={cityIndex} className="city-card">
-              <div className="city-header">
-                <h2 className="city-name">
-                  <span className="city-icon">📍</span>
-                  {cityData.city}
-                </h2>
+        <div className="cities-list">
+          {citiesData.map((cityData, cityIndex) => (
+            <div key={cityIndex} className="city-list-row">
+              <div className="city-list-cell city-primary-cell">
+                <span className="city-icon">📍</span>
+                <span className="city-list-name">{cityData.city}</span>
+              </div>
+
+              <div className="city-list-cell" data-label="Condition">
                 <span className="condition-badge">{cityData.condition}</span>
               </div>
-              
-              <div className="metrics-grid">
-                {metrics.map((metric, index) => (
-                  <MetricCard
-                    key={index}
-                    title={metric.title}
-                    value={metric.value}
-                    unit={metric.unit}
-                    icon={metric.icon}
-                    trend={metric.trend}
-                    isCritical={metric.isCritical}
-                    prediction={metric.prediction}
-                  />
-                ))}
+
+              <div className="city-list-cell" data-label="Temperature">
+                <span className={`metric-pill ${isCritical('temperature', cityData.temperature) ? 'critical' : ''}`}>
+                  <span className="metric-pill-icon">🌡️</span>
+                  {cityData.temperature}°C
+                </span>
+              </div>
+
+              <div className="city-list-cell" data-label="Humidity">
+                <span className={`metric-pill ${isCritical('humidity', cityData.humidity) ? 'critical' : ''}`}>
+                  <span className="metric-pill-icon">💧</span>
+                  {cityData.humidity}%
+                </span>
+              </div>
+
+              <div className="city-list-cell" data-label="Wind Speed">
+                <span className={`metric-pill ${isCritical('windSpeed', cityData.windSpeed) ? 'critical' : ''}`}>
+                  <span className="metric-pill-icon">💨</span>
+                  {cityData.windSpeed} km/h
+                </span>
               </div>
             </div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </div>
   );
